@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Cadastro</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="login-container">
+        <h2>Criar Conta</h2>
+        <form id="registerForm">
+            <input type="text" id="newUsername" placeholder="Novo Usuário" required />
+            <input type="password" id="newPassword" placeholder="Nova Senha" required />
+            <button type="submit">Cadastrar</button>
+        </form>
+        <p id="registerMessage"></p>
+        <p><a href="index.html">Já tem conta? Faça Login</a>
+        </p>
+    </div>
+
+    <script>
+        document.getElementById('registerForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+            const newUsername = document.getElementById('newUsername').value;
+            const newPassword = document.getElementById('newPassword').value;
+            const message = document.getElementById('registerMessage');
+
+            const user = {
+                username: newUsername,
+                password: newPassword
+            };
+
+            localStorage.setItem('user', JSON.stringify(user));
+
+            message.style.color = 'green';
+            message.textContent = 'Usuário cadastrado com sucesso!';
+            setTimeout(() => {
+                window.location.href = 'index.html';
+            }, 3000);
+        });
+    </script>
+</body>
+</html>
